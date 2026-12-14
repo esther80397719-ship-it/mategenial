@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MateMágica 5° - Reto Matemático Interactivo</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para melodías lúdicas de acierto y error -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Fuente amigable Fredoka & Nunito -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #fdf4ff 0%, #eff6ff 50%, #f0fdf4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-playful {
+            font-family: 'Fredoka', sans-serif;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-3xl bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-indigo-200 overflow-hidden">
+        
+        <!-- Barra Superior Decorativa de Colores -->
+        <div class="h-3 w-full bg-gradient-to-r from-pink-500 via-amber-400 via-emerald-400 to-indigo-500"></div>
+
+        <!-- ==================== PANTALLA 1: BIENVENIDA ==================== -->
+        <section id="screen-welcome" class="p-6 sm:p-10 text-center space-y-6 animate-pop">
+            <div class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide">
+                <span>🎓 5.° GRADO DE PRIMARIA</span>
+                <span>•</span>
+                <span>CICLO V</span>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-5xl shadow-lg animate-float border-4 border-white">
+                    🚀
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <h1 class="text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+                    ¡Bienvenido a MateMágica 5°!
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto font-medium">
+                    Prepárate para superar <strong class="text-indigo-600">30 retos matemáticos</strong> desde nivel súper sencillo hasta maestro experto, ganando <strong class="text-amber-500">estrellitas ⭐</strong> y escuchando música en cada logro.
+                </p>
+            </div>
+
+            <!-- Insignias de las 5 ramas -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-2xl mx-auto pt-2">
+                <div class="bg-purple-100 border-2 border-purple-300 rounded-2xl p-2.5 text-center">
+                    <div class="text-2xl">🧠</div>
+                    <p class="text-xs font-extrabold text-purple-800 mt-1">Razonamiento Matemático</p>
+                </div>
+                <div class="bg-pink-100 border-2 border-pink-300 rounded-2xl p-2.5 text-center">
+                    <div class="text-2xl">🧩</div>
+                    <p class="text-xs font-extrabold text-pink-800 mt-1">Álgebra Básica</p>
+                </div>
+                <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-2.5 text-center">
+                    <div class="text-2xl">📐</div>
+                    <p class="text-xs font-extrabold text-amber-800 mt-1">Geometría</p>
+                </div>
+                <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-2.5 text-center">
+                    <div class="text-2xl">🔢</div>
+                    <p class="text-xs font-extrabold text-emerald-800 mt-1">Aritmética Ampliada</p>
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-sky-100 border-2 border-sky-300 rounded-2xl p-2.5 text-center">
+                    <div class="text-2xl">📊</div>
+                    <p class="text-xs font-extrabold text-sky-800 mt-1">Análisis de Datos</p>
+                </div>
+            </div>
+
+            <!-- Formulario de Nombre -->
+            <div class="max-w-md mx-auto bg-indigo-50/80 p-5 rounded-3xl border-2 border-indigo-200 space-y-4">
+                <label for="input-name" class="block text-base font-extrabold text-indigo-900">
+                    ¿Cómo te llamas, campeón o campeona?
+                </label>
+                <input 
+                    type="text" 
+                    id="input-name" 
+                    placeholder="Escribe tu nombre aquí..." 
+                    maxlength="30"
+                    class="w-full px-4 py-3.5 text-center text-lg font-bold rounded-2xl border-2 border-indigo-300 focus:border-indigo-600 focus:outline-none bg-white text-slate-800 shadow-inner"
+                    onkeypress="if(event.key === 'Enter') startGame()"
+                >
+                <p id="name-error" class="hidden text-rose-600 text-sm font-bold">
+                    ⚠️ ¡Por favor escribe tu nombre para comenzar la aventura!
+                </p>
+                <button 
+                    onclick="startGame()" 
+                    class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-playful text-xl font-bold btn-3d cursor-pointer flex items-center justify-center gap-2">
+                    <span>¡COMENZAR RETO DE 30 EJERCICIOS!</span>
+                    <span>🎮</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== PANTALLA 2: JUEGO / EJERCICIOS ==================== -->
+        <section id="screen-quiz" class="hidden p-4 sm:p-8 space-y-5">
+            
+            <!-- HUD Superior: Jugador, Puntaje con Estrellitas y Sonido -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3.5 rounded-2xl border-2 border-slate-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl font-bold shadow">
+                        🧑‍🎓
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">Estudiante</p>
+                        <p id="hud-player-name" class="font-extrabold text-slate-800 text-sm sm:text-base">Nombre</p>
+                    </div>
+                </div>
+
+                <!-- Temporizador -->
+                <div id="timer-box" class="flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl">
+                    <span class="text-xl">⏱️</span>
+                    <div>
+                        <p class="text-[10px] font-extrabold text-amber-800 uppercase">Tiempo</p>
+                        <p id="hud-timer" class="font-playful text-lg sm:text-xl font-bold text-amber-900 leading-none">30s</p>
+                    </div>
+                </div>
+
+                <!-- Puntaje y Estrellas -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-emerald-100 border-2 border-emerald-300 px-3.5 py-2 rounded-2xl text-right">
+                        <p class="text-[10px] font-extrabold text-emerald-800 uppercase">Puntos y Estrellas</p>
+                        <p id="hud-score" class="font-playful text-base sm:text-lg font-bold text-emerald-900 leading-none">0 (0⭐)</p>
+                    </div>
+                    <button 
+                        onclick="toggleSound()" 
+                        id="btn-sound"
+                        title="Activar/Desactivar música"
+                        class="w-11 h-11 rounded-2xl bg-white border-2 border-slate-300 hover:bg-slate-50 flex items-center justify-center text-xl cursor-pointer shadow-sm">
+                        🔊
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso (1 a 30) -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold">
+                    <span id="progress-label" class="text-indigo-700">Ejercicio 1 de 30</span>
+                    <span id="difficulty-badge" class="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        Nivel: Fácil 🌱
+                    </span>
+                </div>
+                <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-slate-300">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full transition-all duration-500" style="width: 3.33%"></div>
+                </div>
+            </div>
+
+            <!-- Tarjeta del Ejercicio -->
+            <div id="question-card" class="bg-white rounded-3xl border-2 border-indigo-100 p-5 sm:p-6 shadow-md space-y-5 animate-pop">
+                
+                <!-- Etiqueta de Rama + Botones de Apoyo -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="branch-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-purple-100 text-purple-800 border border-purple-300">
+                        🧠 Razonamiento Matemático
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button 
+                            onclick="speakQuestion()" 
+                            class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold flex items-center gap-1 cursor-pointer transition">
+                            <span>🗣️ Escuchar</span>
+                        </button>
+                        <button 
+                            onclick="showHint()" 
+                            class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-1 cursor-pointer transition">
+                            <span>💡 Pista IA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enunciado -->
+                <h2 id="question-text" class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-snug">
+                    Cargando ejercicio...
+                </h2>
+
+                <!-- Gráfico Visual SVG (cuando aplica) -->
+                <div id="visual-container" class="hidden flex justify-center items-center bg-slate-50 rounded-2xl p-4 border-2 border-dashed border-slate-200">
+                </div>
+
+                <!-- Caja de Pista IA (oculta por defecto) -->
+                <div id="hint-box" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-sm text-amber-900 font-semibold flex items-start gap-2.5">
+                    <span class="text-xl">🤖</span>
+                    <div>
+                        <p class="font-extrabold text-amber-800">Pista Mágica:</p>
+                        <p id="hint-text"></p>
+                    </div>
+                </div>
+
+                <!-- Opciones de Respuesta -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                </div>
+
+                <!-- Retroalimentación + Calificación con Estrellitas -->
+                <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="feedback-icon" class="text-2xl">🎉</span>
+                            <h3 id="feedback-title" class="font-playful text-lg font-bold">¡Excelente!</h3>
+                        </div>
+                        <div id="feedback-stars" class="text-xl sm:text-2xl tracking-wider bg-white/80 px-3 py-1 rounded-xl border border-amber-300 font-bold text-amber-500">
+                            ⭐⭐⭐
+                        </div>
+                    </div>
+                    <p id="feedback-explanation" class="text-sm font-semibold leading-relaxed"></p>
+                    <div class="pt-2 flex justify-end">
+                        <button 
+                            onclick="nextQuestion()" 
+                            id="btn-next"
+                            class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-playful font-bold text-base btn-3d cursor-pointer flex items-center gap-2">
+                            <span>Siguiente Ejercicio</span>
+                            <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== PANTALLA 3: RESULTADOS Y LOGROS ==================== -->
+        <section id="screen-results" class="hidden p-6 sm:p-10 text-center space-y-6 animate-pop">
+            <div class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-sm border border-amber-300">
+                🏆 ¡RETO COMPLETADO!
+            </div>
+
+            <div class="space-y-1">
+                <h2 class="text-3xl sm:text-4xl font-bold text-indigo-700">
+                    ¡Felicitaciones, <span id="result-student-name" class="text-pink-600">Estudiante</span>!
+                </h2>
+                <p class="text-slate-600 font-semibold">Aquí está tu cartilla oficial de logros en Matemática de 5.° grado:</p>
+            </div>
+
+            <!-- Tarjetas de Resumen General -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4">
+                    <p class="text-xs font-extrabold text-indigo-600 uppercase">Puntaje Final</p>
+                    <p id="res-score" class="font-playful text-3xl font-bold text-indigo-900 mt-1">0</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+                    <p class="text-xs font-extrabold text-emerald-600 uppercase">Aciertos Totales</p>
+                    <p id="res-correct" class="font-playful text-3xl font-bold text-emerald-900 mt-1">0/30</p>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+                    <p class="text-xs font-extrabold text-amber-600 uppercase">Nivel y Estrellitas</p>
+                    <p id="res-grade" class="font-playful text-xl font-bold text-amber-900 mt-1">Logro</p>
+                    <div id="res-stars" class="text-lg mt-1">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+
+            <!-- Desglose por cada una de las 5 Ramas -->
+            <div class="max-w-2xl mx-auto text-left space-y-3 bg-white p-5 rounded-3xl border-2 border-slate-200 shadow-sm">
+                <h3 class="font-playful text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <span>📋</span> Desempeño por Rama Matemática
+                </h3>
+                <div id="branch-breakdown" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Botones Finales -->
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button 
+                    onclick="copyReport()" 
+                    class="px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-playful font-bold btn-3d cursor-pointer flex items-center gap-2">
+                    <span>📋 Copiar Reporte para Profesor/Padres</span>
+                </button>
+                <button 
+                    onclick="restartGame()" 
+                    class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-playful font-bold btn-3d cursor-pointer flex items-center gap-2">
+                    <span>🔄 Volver a Jugar</span>
+                </button>
+            </div>
+            <p id="copy-toast" class="hidden text-sm font-extrabold text-emerald-600">
+                ✅ ¡Reporte copiado! Ya puedes pegarlo en WhatsApp o enviarlo a tu docente.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        // ==================== BANCO DE 30 EJERCICIOS PROGRESIVOS (5.° PRIMARIA) ====================
+        const questions = [
+            // --- BLOQUE 1: NIVEL FÁCIL (1 al 10) ---
+            {
+                id: 1,
+                branch: "Aritmética Ampliada",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "En el quiosco del colegio, Mateo compra un jugo a S/ 3,50 y un pan con pollo a S/ 4,50. ¿Cuánto paga en total?",
+                options: ["S/ 7,00", "S/ 8,00", "S/ 8,50", "S/ 9,00"],
+                answer: 1,
+                hint: "Suma primero los soles enteros (3 + 4) y luego los céntimos (0,50 + 0,50 = 1 sol).",
+                explanation: "S/ 3,50 + S/ 4,50 = S/ 8,00 exactos."
+            },
+            {
+                id: 2,
+                branch: "Razonamiento Matemático",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "Descubre el número que sigue en la secuencia mágica: 4 ; 8 ; 12 ; 16 ; ...",
+                options: ["18", "20", "22", "24"],
+                answer: 1,
+                hint: "Observa de cuánto en cuánto va aumentando cada número.",
+                explanation: "La secuencia avanza sumando +4 cada vez: 16 + 4 = 20."
+            },
+            {
+                id: 3,
+                branch: "Álgebra Básica",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "Si una caja misteriosa 'x' más 7 canicas da 15 canicas (x + 7 = 15), ¿cuántas canicas hay dentro de la caja?",
+                options: ["6", "7", "8", "9"],
+                answer: 2,
+                hint: "Pasa el 7 restando al otro lado: 15 - 7.",
+                explanation: "x = 15 - 7 = 8 canicas."
+            },
+            {
+                id: 4,
+                branch: "Geometría",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "¿Cuál es el perímetro de un jardín cuadrado cuyos lados miden 6 metros cada uno?",
+                svg: `<svg width="140" height="120" viewBox="0 0 140 120"><rect x="30" y="20" width="80" height="80" fill="#fde68a" stroke="#d97706" stroke-width="4" rx="6"/><text x="70" y="14" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">6 m</text><text x="122" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">6 m</text></svg>`,
+                options: ["12 m", "18 m", "24 m", "36 m"],
+                answer: 2,
+                hint: "El perímetro es la suma de los 4 lados iguales del cuadrado.",
+                explanation: "Perímetro = 6 + 6 + 6 + 6 = 24 metros."
+            },
+            {
+                id: 5,
+                branch: "Análisis de Datos",
+                difficulty: "Fácil 🌱",
+                time: 30,
+                text: "Según el gráfico de frutas favoritas del salón, ¿cuántos estudiantes prefieren el plátano?",
+                svg: `<svg width="240" height="130" viewBox="0 0 240 130">
+                        <line x1="30" y1="105" x2="220" y2="105" stroke="#64748b" stroke-width="2"/>
+                        <rect x="45" y="45" width="35" height="60" fill="#f43f5e" rx="4"/><text x="62" y="38" text-anchor="middle" font-size="12" font-weight="bold">12</text><text x="62" y="122" text-anchor="middle" font-size="11" font-weight="bold">Fresa</text>
+                        <rect x="105" y="25" width="35" height="80" fill="#facc15" rx="4"/><text x="122" y="18" text-anchor="middle" font-size="12" font-weight="bold">16</text><text x="122" y="122" text-anchor="middle" font-size="11" font-weight="bold">Plátano</text>
+                        <rect x="165" y="65" width="35" height="40" fill="#34d399" rx="4"/><text x="182" y="58" text-anchor="middle" font-size="12" font-weight="bold">8</text><text x="182" y="122" text-anchor="middle" font-size="11" font-weight="bold">Pera</text>
+                      </svg>`,
+                options: ["8", "12", "16", "36"],
+                answer: 2,
+                hint: "Mira la barra de color amarillo correspondiente al plátano.",
+                explanation: "La barra amarilla del plátano llega hasta el número 16."
+            },
+            {
+                id: 6,
+                branch: "Aritmética Ampliada",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "Camila comió 2/8 de una pizza y su hermano comió 3/8. ¿Qué fracción de la pizza comieron entre los dos?",
+                options: ["5/16", "5/8", "6/8", "1/8"],
+                answer: 1,
+                hint: "Como tienen el mismo denominador (8), solo suma los numeradores (2 + 3).",
+                explanation: "2/8 + 3/8 = 5/8 de la pizza."
+            },
+            {
+                id: 7,
+                branch: "Razonamiento Matemático",
+                difficulty: "Fácil 🌱",
+                time: 30,
+                text: "Si ayer fue martes, ¿qué día será pasado mañana?",
+                options: ["Jueves", "Viernes", "Sábado", "Miércoles"],
+                answer: 1,
+                hint: "Si ayer fue martes, entonces hoy es miércoles.",
+                explanation: "Hoy es miércoles, mañana jueves y pasado mañana será viernes."
+            },
+            {
+                id: 8,
+                branch: "Álgebra Básica",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "Resuelve la ecuación: 3y = 21. ¿Cuál es el valor de 'y'?",
+                options: ["6", "7", "8", "18"],
+                answer: 1,
+                hint: "¿Qué número multiplicado por 3 da como resultado 21?",
+                explanation: "y = 21 ÷ 3 = 7."
+            },
+            {
+                id: 9,
+                branch: "Geometría",
+                difficulty: "Fácil 🌱",
+                time: 25,
+                text: "¿Cuántos vértices (esquinas) tiene un prisma rectangular como una caja de zapatos?",
+                options: ["4", "6", "8", "12"],
+                answer: 2,
+                hint: "Cuenta las 4 esquinas de arriba y las 4 esquinas de abajo.",
+                explanation: "Un prisma rectangular tiene 8 vértices en total."
+            },
+            {
+                id: 10,
+                branch: "Análisis de Datos",
+                difficulty: "Fácil 🌱",
+                time: 30,
+                text: "En una bolsa hay 5 bolitas rojas y 1 bolita azul. Si sacas una sin mirar, ¿qué color es MÁS PROBABLE que salga?",
+                options: ["Azul", "Roja", "Verde", "Igual probabilidad"],
+                answer: 1,
+                hint: "Hay mayor cantidad de bolitas de uno de los colores.",
+                explanation: "Al haber 5 rojas frente a solo 1 azul, es más probable sacar una roja."
+            },
+
+            // --- BLOQUE 2: NIVEL INTERMEDIO (11 al 20) ---
+            {
+                id: 11,
+                branch: "Aritmética Ampliada",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "¿Cuánto es 3/4 de 20 caramelos?",
+                options: ["10 caramelos", "12 caramelos", "15 caramelos", "16 caramelos"],
+                answer: 2,
+                hint: "Divide 20 entre 4 y luego multiplica el resultado por 3.",
+                explanation: "20 ÷ 4 = 5; luego 5 × 3 = 15 caramelos."
+            },
+            {
+                id: 12,
+                branch: "Razonamiento Matemático",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "¿Cuántos triángulos puedes contar en total en esta figura?",
+                svg: `<svg width="160" height="110" viewBox="0 0 160 110"><polygon points="80,15 20,95 140,95" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/><line x1="80" y1="15" x2="80" y2="95" stroke="#4f46e5" stroke-width="3"/></svg>`,
+                options: ["1", "2", "3", "4"],
+                answer: 2,
+                hint: "Cuenta los dos triángulos pequeños más el triángulo grande que los une.",
+                explanation: "Hay 2 triángulos pequeños (izquierda y derecha) + 1 triángulo grande = 3 triángulos."
+            },
+            {
+                id: 13,
+                branch: "Álgebra Básica",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "Encuentra el valor de 'm' en: 2m + 5 = 19",
+                options: ["6", "7", "8", "12"],
+                answer: 1,
+                hint: "Primero resta 5 a 19 (te da 14) y luego divide entre 2.",
+                explanation: "2m = 19 - 5 → 2m = 14 → m = 7."
+            },
+            {
+                id: 14,
+                branch: "Geometría",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "Calcula el área de un terreno rectangular que mide 9 m de largo y 5 m de ancho.",
+                svg: `<svg width="180" height="110" viewBox="0 0 180 110"><rect x="25" y="25" width="130" height="65" fill="#bbf7d0" stroke="#16a34a" stroke-width="3" rx="4"/><text x="90" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">9 m</text><text x="168" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">5 m</text></svg>`,
+                options: ["14 m²", "28 m²", "45 m²", "54 m²"],
+                answer: 2,
+                hint: "El área de un rectángulo se obtiene multiplicando base × altura.",
+                explanation: "Área = 9 m × 5 m = 45 m²."
+            },
+            {
+                id: 15,
+                branch: "Análisis de Datos",
+                difficulty: "Intermedio ⚡",
+                time: 40,
+                text: "Las notas de Sofía en Matemática son: 14, 16, 18 y 16. ¿Cuál es su promedio (media aritmética)?",
+                options: ["15", "16", "17", "18"],
+                answer: 1,
+                hint: "Suma las 4 notas y divide el total entre 4.",
+                explanation: "(14 + 16 + 18 + 16) ÷ 4 = 64 ÷ 4 = 16."
+            },
+            {
+                id: 16,
+                branch: "Aritmética Ampliada",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "Calcula el resultado de: 12,8 - 4,35",
+                options: ["8,45", "8,55", "7,45", "8,15"],
+                answer: 0,
+                hint: "Alinea las comas decimales escribiendo 12,80 - 4,35.",
+                explanation: "12,80 - 4,35 = 8,45."
+            },
+            {
+                id: 17,
+                branch: "Razonamiento Matemático",
+                difficulty: "Intermedio ⚡",
+                time: 40,
+                text: "Completa la sucesión alternada: 2 ; 10 ; 4 ; 20 ; 6 ; 30 ; 8 ; ...",
+                options: ["10", "35", "40", "45"],
+                answer: 2,
+                hint: "Los números en posición par van de 10 en 10: 10, 20, 30...",
+                explanation: "Hay dos series intercaladas: (2, 4, 6, 8) y (10, 20, 30, 40). Sigue el 40."
+            },
+            {
+                id: 18,
+                branch: "Álgebra Básica",
+                difficulty: "Intermedio ⚡",
+                time: 40,
+                text: "El doble de la edad de Luis, disminuido en 4 años, es igual a 18. ¿Qué edad tiene Luis?",
+                options: ["9 años", "10 años", "11 años", "12 años"],
+                answer: 2,
+                hint: "Plantea la ecuación: 2x - 4 = 18.",
+                explanation: "2x = 18 + 4 → 2x = 22 → x = 11 años."
+            },
+            {
+                id: 19,
+                branch: "Geometría",
+                difficulty: "Intermedio ⚡",
+                time: 40,
+                text: "En un triángulo, dos de sus ángulos miden 65° y 55°. ¿Cuánto mide el tercer ángulo?",
+                options: ["50°", "60°", "70°", "80°"],
+                answer: 1,
+                hint: "La suma de los 3 ángulos internos de cualquier triángulo siempre es 180°.",
+                explanation: "180° - (65° + 55°) = 180° - 120° = 60°."
+            },
+            {
+                id: 20,
+                branch: "Análisis de Datos",
+                difficulty: "Intermedio ⚡",
+                time: 35,
+                text: "En los siguientes datos de edades: 10, 11, 10, 12, 10, 11. ¿Cuál es la MODA?",
+                options: ["10", "11", "12", "10,6"],
+                answer: 0,
+                hint: "La moda es el dato que se repite con mayor frecuencia.",
+                explanation: "El número 10 aparece 3 veces, más que cualquier otro dato."
+            },
+
+            // --- BLOQUE 3: NIVEL AVANZADO / MAESTRO (21 al 30) ---
+            {
+                id: 21,
+                branch: "Aritmética Ampliada",
+                difficulty: "Difícil 🔥",
+                time: 45,
+                text: "Resuelve respetando la jerarquía de operaciones: 36 ÷ 4 + 3 × (8 - 3)",
+                options: ["24", "30", "45", "60"],
+                answer: 0,
+                hint: "Primero el paréntesis (8 - 3), luego división y multiplicación, y al final la suma.",
+                explanation: "36 ÷ 4 = 9; 3 × 5 = 15; finalmente 9 + 15 = 24."
+            },
+            {
+                id: 22,
+                branch: "Razonamiento Matemático",
+                difficulty: "Difícil 🔥",
+                time: 45,
+                text: "Si el operador mágico se define como: a ★ b = 3a + b. Calcula el valor de: 4 ★ 5",
+                options: ["12", "17", "19", "23"],
+                answer: 1,
+                hint: "Reemplaza a = 4 y b = 5 en la fórmula 3(4) + 5.",
+                explanation: "4 ★ 5 = 3(4) + 5 = 12 + 5 = 17."
+            },
+            {
+                id: 23,
+                branch: "Álgebra Básica",
+                difficulty: "Difícil 🔥",
+                time: 45,
+                text: "Reduce los términos semejantes: 7x + 4y - 2x + 3y",
+                options: ["5x + 7y", "9x + 7y", "12xy", "5x + y"],
+                answer: 0,
+                hint: "Agrupa las 'x' con las 'x' (7x - 2x) y las 'y' con las 'y' (4y + 3y).",
+                explanation: "(7x - 2x) + (4y + 3y) = 5x + 7y."
+            },
+            {
+                id: 24,
+                branch: "Geometría",
+                difficulty: "Difícil 🔥",
+                time: 45,
+                text: "Calcula el área de este triángulo cuya base mide 10 cm y su altura mide 7 cm.",
+                svg: `<svg width="180" height="120" viewBox="0 0 180 120"><polygon points="30,95 150,95 90,25" fill="#fbcfe8" stroke="#db2777" stroke-width="3"/><line x1="90" y1="25" x2="90" y2="95" stroke="#be185d" stroke-width="2" stroke-dasharray="4"/><text x="90" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#831843">Base = 10 cm</text><text x="118" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#831843">h = 7 cm</text></svg>`,
+                options: ["17 cm²", "35 cm²", "70 cm²", "140 cm²"],
+                answer: 1,
+                hint: "Recuerda la fórmula del triángulo: (Base × Altura) ÷ 2.",
+                explanation: "Área = (10 × 7) ÷ 2 = 70 ÷ 2 = 35 cm²."
+            },
+            {
+                id: 25,
+                branch: "Análisis de Datos",
+                difficulty: "Difícil 🔥",
+                time: 45,
+                text: "De 40 estudiantes encuestados, el 25% prefiere talleres de robótica. ¿Cuántos estudiantes son?",
+                options: ["5 estudiantes", "10 estudiantes", "15 estudiantes", "25 estudiantes"],
+                answer: 1,
+                hint: "El 25% equivale exactamente a la cuarta parte (dividir entre 4).",
+                explanation: "25% de 40 = 40 ÷ 4 = 10 estudiantes."
+            },
+            {
+                id: 26,
+                branch: "Aritmética Ampliada",
+                difficulty: "Difícil 🔥",
+                time: 50,
+                text: "¿Cuál es el Mínimo Común Múltiplo (MCM) de 6 y 8?",
+                options: ["2", "12", "24", "48"],
+                answer: 2,
+                hint: "Busca el menor número mayor que cero que sea múltiplo tanto de 6 como de 8.",
+                explanation: "Múltiplos de 6: 6, 12, 18, 24... Múltiplos de 8: 8, 16, 24... El MCM es 24."
+            },
+            {
+                id: 27,
+                branch: "Razonamiento Matemático",
+                difficulty: "Difícil 🔥",
+                time: 50,
+                text: "En una granja hay gallinas y conejos. Si se cuentan 10 cabezas y 28 patas en total, ¿cuántos conejos hay?",
+                options: ["4 conejos", "5 conejos", "6 conejos", "7 conejos"],
+                answer: 0,
+                hint: "Los conejos tienen 4 patas y las gallinas 2. Prueba multiplicando 4 conejos × 4 patas + 6 gallinas × 2 patas.",
+                explanation: "4 conejos (16 patas) + 6 gallinas (12 patas) = 10 cabezas y 28 patas."
+            },
+            {
+                id: 28,
+                branch: "Álgebra Básica",
+                difficulty: "Difícil 🔥",
+                time: 50,
+                text: "Resuelve la siguiente ecuación con incógnita en ambos lados: 5x - 6 = 2x + 9",
+                options: ["x = 3", "x = 4", "x = 5", "x = 15"],
+                answer: 2,
+                hint: "Pasa 2x restando a 5x, y pasa -6 sumando a 9.",
+                explanation: "5x - 2x = 9 + 6 → 3x = 15 → x = 5."
+            },
+            {
+                id: 29,
+                branch: "Geometría",
+                difficulty: "Difícil 🔥",
+                time: 50,
+                text: "Calcula el volumen de un cubo cuya arista (lado) mide 4 cm.",
+                svg: `<svg width="140" height="120" viewBox="0 0 140 120"><rect x="30" y="35" width="60" height="60" fill="#ddd6fe" stroke="#7c3aed" stroke-width="3"/><polygon points="30,35 55,15 115,15 90,35" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/><polygon points="90,35 115,15 115,75 90,95" fill="#a78bfa" stroke="#7c3aed" stroke-width="3"/><text x="60" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Arista = 4 cm</text></svg>`,
+                options: ["12 cm³", "16 cm³", "48 cm³", "64 cm³"],
+                answer: 3,
+                hint: "El volumen del cubo se calcula multiplicando: lado × lado × lado.",
+                explanation: "Volumen = 4 × 4 × 4 = 64 cm³."
+            },
+            {
+                id: 30,
+                branch: "Análisis de Datos",
+                difficulty: "Maestro 👑",
+                time: 55,
+                text: "RETO FINAL: Una tienda vendió 120 polos en 3 días: el lunes vendió 1/3 del total, el martes 45 polos y el miércoles el resto. ¿Cuántos polos vendió el miércoles?",
+                options: ["25 polos", "35 polos", "40 polos", "45 polos"],
+                answer: 1,
+                hint: "Calcula primero 1/3 de 120 (40 polos el lunes), súmale los 45 del martes y réstalo de 120.",
+                explanation: "Lunes: 120 ÷ 3 = 40 polos. Martes: 45 polos. Miércoles: 120 - (40 + 45) = 35 polos."
+            }
+        ];
+
+        // ==================== ESTADO DEL JUEGO ====================
+        let playerName = "";
+        let currentIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let totalStarsEarned = 0;
+        let timerInterval = null;
+        let timeLeft = 30;
+        let answered = false;
+        let soundEnabled = true;
+
+        const branchStats = {
+            "Razonamiento Matemático": { correct: 0, total: 6 },
+            "Álgebra Básica": { correct: 0, total: 6 },
+            "Geometría": { correct: 0, total: 6 },
+            "Aritmética Ampliada": { correct: 0, total: 6 },
+            "Análisis de Datos": { correct: 0, total: 6 }
+        };
+
+        // ==================== FUNCIONES DE AUDIO (MELODÍAS CON TONE.JS) ====================
+        function playSound(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') Tone.start();
+
+                if (type === 'correct') {
+                    // Melodía alegre de victoria (fanfarria brillante)
+                    const synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.02, decay: 0.15, sustain: 0.2, release: 0.4 }
+                    }).toDestination();
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
+                    synth.triggerAttackRelease(["C6", "E6"], "4n", now + 0.32);
+                } else if (type === 'wrong') {
+                    // Melodía descendente cuando la respuesta es incorrecta
+                    const synth = new Tone.Synth({
+                        oscillator: { type: "sawtooth" },
+                        envelope: { attack: 0.03, decay: 0.2, sustain: 0.1, release: 0.3 }
+                    }).toDestination();
+                    synth.volume.value = -6;
+                    const now = Tone.now();
+                    synth.triggerAttackRelease("G4", "8n", now);
+                    synth.triggerAttackRelease("F#4", "8n", now + 0.18);
+                    synth.triggerAttackRelease("F4", "8n", now + 0.36);
+                    synth.triggerAttackRelease("E4", "4n", now + 0.54);
+                } else if (type === 'tick') {
+                    const synth = new Tone.Synth().toDestination();
+                    synth.triggerAttackRelease("A5", "32n", Tone.now());
+                } else if (type === 'win') {
+                    // Gran fanfarria final al terminar los 30 ejercicios
+                    const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    const now = Tone.now();
+                    synth.triggerAttackRelease(["C5", "E5"], "16n", now);
+                    synth.triggerAttackRelease(["D5", "F5"], "16n", now + 0.12);
+                    synth.triggerAttackRelease(["E5", "G5"], "16n", now + 0.24);
+                    synth.triggerAttackRelease(["G5", "B5"], "8n", now + 0.36);
+                    synth.triggerAttackRelease(["C6", "E6", "G6"], "2n", now + 0.52);
+                }
+            } catch (e) {
+                console.warn("Audio no disponible:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function speakQuestion() {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const q = questions[currentIndex];
+            const utterance = new SpeechSynthesisUtterance(q.text);
+            utterance.lang = 'es-PE';
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ==================== FLUJO DEL JUEGO ====================
+        function startGame() {
+            const input = document.getElementById('input-name');
+            const errorMsg = document.getElementById('name-error');
+            const nameVal = input.value.trim();
+
+            if (!nameVal) {
+                errorMsg.classList.remove('hidden');
+                input.focus();
+                playSound('wrong');
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            playerName = nameVal;
+
+            // Reiniciar variables
+            currentIndex = 0;
+            score = 0;
+            correctCount = 0;
+            totalStarsEarned = 0;
+            for (let key in branchStats) {
+                branchStats[key].correct = 0;
+            }
+
+            document.getElementById('hud-player-name').textContent = playerName;
+            document.getElementById('hud-score').textContent = '0 (0⭐)';
+
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            clearInterval(timerInterval);
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            const q = questions[currentIndex];
+            timeLeft = q.time;
+
+            // Actualizar progreso y etiquetas
+            document.getElementById('progress-label').textContent = `Ejercicio ${q.id} de ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${(q.id / questions.length) * 100}%`;
+
+            const diffBadge = document.getElementById('difficulty-badge');
+            diffBadge.textContent = `Nivel: ${q.difficulty}`;
+            if (q.id <= 10) {
+                diffBadge.className = "px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else if (q.id <= 20) {
+                diffBadge.className = "px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300";
+            } else {
+                diffBadge.className = "px-3 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            // Rama con colores lúdicos
+            const branchColors = {
+                "Razonamiento Matemático": "bg-purple-100 text-purple-800 border-purple-300",
+                "Álgebra Básica": "bg-pink-100 text-pink-800 border-pink-300",
+                "Geometría": "bg-amber-100 text-amber-800 border-amber-300",
+                "Aritmética Ampliada": "bg-emerald-100 text-emerald-800 border-emerald-300",
+                "Análisis de Datos": "bg-sky-100 text-sky-800 border-sky-300"
+            };
+            const branchIcons = {
+                "Razonamiento Matemático": "🧠",
+                "Álgebra Básica": "🧩",
+                "Geometría": "📐",
+                "Aritmética Ampliada": "🔢",
+                "Análisis de Datos": "📊"
+            };
+            const branchBadge = document.getElementById('branch-badge');
+            branchBadge.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border ${branchColors[q.branch]}`;
+            branchBadge.textContent = `${branchIcons[q.branch]} ${q.branch}`;
+
+            // Texto y gráfico
+            document.getElementById('question-text').textContent = `${q.id}. ${q.text}`;
+            const visualBox = document.getElementById('visual-container');
+            if (q.svg) {
+                visualBox.innerHTML = q.svg;
+                visualBox.classList.remove('hidden');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.add('hidden');
+            }
+
+            // Ocultar pista y feedback
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('hint-text').textContent = q.hint;
+            document.getElementById('feedback-box').classList.add('hidden');
+
+            // Renderizar botones de opciones
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-400 font-bold text-slate-800 transition flex items-center gap-3 btn-3d cursor-pointer";
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-playful font-bold shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-base sm:text-lg">${opt}</span>
+                `;
+                btn.onclick = () => selectOption(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Animación de tarjeta
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-pop');
+            void card.offsetWidth;
+            card.classList.add('animate-pop');
+
+            startTimer();
+        }
+
+        function startTimer() {
+            const timerEl = document.getElementById('hud-timer');
+            const timerBox = document.getElementById('timer-box');
+            timerEl.textContent = `${timeLeft}s`;
+            timerBox.className = "flex items-center gap-2 bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl";
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = `${timeLeft}s`;
+
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    timerBox.className = "flex items-center gap-2 bg-rose-100 border-2 border-rose-400 px-4 py-2 rounded-2xl animate-pulse";
+                    playSound('tick');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function showHint() {
+            document.getElementById('hint-box').classList.remove('hidden');
+        }
+
+        function selectOption(selectedIdx) {
+            if (answered) return;
+            answered = true;
+            clearInterval(timerInterval);
+
+            const q = questions[currentIndex];
+            const isCorrect = selectedIdx === q.answer;
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) {
+                    btn.classList.remove('bg-slate-50', 'hover:bg-indigo-50', 'border-slate-200');
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                } else if (i === selectedIdx && !isCorrect) {
+                    btn.classList.remove('bg-slate-50', 'hover:bg-indigo-50', 'border-slate-200');
+                    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackStars = document.getElementById('feedback-stars');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                playSound('correct');
+                const pointsEarned = 100 + (timeLeft * 2);
+                const ratio = timeLeft / q.time;
+                let questionStars = 1;
+                if (ratio >= 0.6) questionStars = 3;
+                else if (ratio >= 0.3) questionStars = 2;
+
+                totalStarsEarned += questionStars;
+                score += pointsEarned;
+                correctCount++;
+                branchStats[q.branch].correct++;
+                document.getElementById('hud-score').textContent = `${score} (${totalStarsEarned}⭐)`;
+
+                feedbackBox.className = "rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-950 animate-pop";
+                feedbackIcon.textContent = "🎉";
+                feedbackTitle.textContent = `¡Genial, ${playerName}! +${pointsEarned} puntos`;
+                feedbackStars.textContent = "⭐".repeat(questionStars) + "☆".repeat(3 - questionStars);
+                feedbackExp.textContent = q.explanation;
+            } else {
+                playSound('wrong');
+                feedbackBox.className = "rounded-2xl p-4 border-2 bg-rose-50 border-rose-400 text-rose-950 animate-pop";
+                feedbackIcon.textContent = "😢";
+                feedbackTitle.textContent = "¡Ups! Respuesta incorrecta";
+                feedbackStars.textContent = "☆☆☆ (0 estrellas)";
+                feedbackExp.textContent = q.explanation;
+            }
+
+            document.getElementById('btn-next').innerHTML = currentIndex === questions.length - 1
+                ? '<span>Ver Mis Logros Finales</span><span>🏆</span>'
+                : '<span>Siguiente Ejercicio</span><span>➡️</span>';
+        }
+
+        function handleTimeOut() {
+            answered = true;
+            playSound('wrong');
+            const q = questions[currentIndex];
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === q.answer) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900');
+                }
+            });
+
+            const timeoutBox = document.getElementById('feedback-box');
+            timeoutBox.className = "rounded-2xl p-4 border-2 bg-amber-50 border-amber-400 text-amber-950 animate-pop";
+            document.getElementById('feedback-icon').textContent = "⏰";
+            document.getElementById('feedback-title').textContent = "¡Se acabó el tiempo!";
+            document.getElementById('feedback-stars').textContent = "☆☆☆ (0 estrellas)";
+            document.getElementById('feedback-explanation').textContent = q.explanation;
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            playSound('win');
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('result-student-name').textContent = playerName;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = `${correctCount}/30`;
+
+            const percentage = Math.round((correctCount / 30) * 100);
+            let grade = "En Inicio";
+            let starsBadge = "⭐";
+            if (percentage >= 90) {
+                grade = "Logro Destacado (AD)";
+                starsBadge = "⭐⭐⭐⭐⭐";
+            } else if (percentage >= 70) {
+                grade = "Logro Esperado (A)";
+                starsBadge = "⭐⭐⭐⭐";
+            } else if (percentage >= 50) {
+                grade = "En Proceso (B)";
+                starsBadge = "⭐⭐⭐";
+            }
+
+            document.getElementById('res-grade').textContent = grade.split(" ")[0];
+            document.getElementById('res-stars').innerHTML = `${starsBadge} <span class="block text-xs font-extrabold text-amber-800">(${totalStarsEarned} / 90 ⭐)</span>`;
+
+            const breakdownEl = document.getElementById('branch-breakdown');
+            breakdownEl.innerHTML = '';
+
+            for (const [branch, stats] of Object.entries(branchStats)) {
+                const branchPct = Math.round((stats.correct / stats.total) * 100);
+                const row = document.createElement('div');
+                row.className = 'bg-slate-50 p-3 rounded-xl border border-slate-200';
+                row.innerHTML = `
+                    <div class="flex justify-between items-center text-sm font-bold text-slate-700 mb-1">
+                        <span>${branch}</span>
+                        <span class="text-indigo-700">${stats.correct} / ${stats.total} (${branchPct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 rounded-full transition-all duration-700" style="width: ${branchPct}%"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            }
+        }
+
+        function copyReport() {
+            let reportText = `📊 *REPORTE MATEMÁGICA 5° - PRIMARIA*\n`;
+            reportText += `🧑‍🎓 Estudiante: ${playerName}\n`;
+            reportText += `⭐ Puntaje Total: ${score} pts (${totalStarsEarned}/90 estrellitas)\n`;
+            reportText += `✅ Aciertos: ${correctCount} de 30 ejercicios\n\n`;
+            reportText += `*Resultados por Rama:*\n`;
+            for (const [branch, stats] of Object.entries(branchStats)) {
+                reportText += `• ${branch}: ${stats.correct}/${stats.total}\n`;
+            }
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = reportText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        function restartGame() {
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
